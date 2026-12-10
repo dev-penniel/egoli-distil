@@ -23,16 +23,17 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    /* Professional deep blue brand */
+    --color-accent: #1e40af;
+    --color-accent-content: #1e3a8a;
+    --color-accent-foreground: #ffffff;
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: #3b82f6;
+        --color-accent-content: #93c5fd;
+        --color-accent-foreground: #0a0a0a;
     }
 }
 
@@ -44,6 +45,10 @@
     ::backdrop,
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
+    }
+
+    body {
+        @apply antialiased;
     }
 }
 
@@ -61,6 +66,8 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
